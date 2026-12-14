@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PMOSolve Ad Learnings 19 Nov–3 Dec</title>
+<title>PMOSolve Ad Learnings 4–13 Dec</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
@@ -95,6 +95,7 @@ svg text.ink{fill:var(--ink)} svg text.mono{font-family:var(--mono)} svg text.b{
 /* Labels */
 .lab{display:inline-flex;align-items:center;font:600 .58rem/1.75 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:0 7px;border-radius:99px;white-space:nowrap;vertical-align:middle}
 .lab.STRONG{background:var(--good-soft);color:var(--good)} .lab.DIRECTIONAL{background:var(--warn-soft);color:var(--warn)}
+.lab.HIGH{background:var(--good-soft);color:var(--good)} .lab.MEDIUM{background:var(--warn-soft);color:var(--warn)}
 .lab.EXPLORATORY{background:var(--ex-soft);color:var(--ex)} .lab.OBSERVED{background:var(--ob-soft);color:var(--ob)} .lab.UNKNOWN{background:var(--sunk);color:var(--muted)}
 .legendE{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.78rem;color:var(--muted);align-items:center}
 .legendE span{display:inline-flex;gap:6px;align-items:center}
@@ -280,13 +281,13 @@ footer{padding-top:60px;color:var(--muted);font-size:.8rem;display:grid;gap:10px
 
 <nav class="nav" aria-label="Sections">
   <div class="navin">
-    <span class="brand"><i></i><span>PMOSolve ad learnings · 19 Nov – 3 Dec 2026</span></span>
+    <span class="brand"><i></i><span>PMOSolve ad learnings · 4–13 Dec 2026</span></span>
     <div class="links" id="links">
       <a href="#answer">Answer</a><a href="#truths">Findings</a><a href="#todo">What to do</a>
       <a href="#ads">Ad explorer</a><a href="#funnel">Funnel & sales</a><a href="#budget">Meta budget</a>
       <a href="#works">What works</a><a href="#attention">Attention</a><a href="#tests">Tests & gaps</a>
     </div>
-    <div class="navbtns"><a class="navbtn fill" href="older/">Older view</a><a class="navbtn line" href="patterns/">Patterns</a></div>
+    <div class="navbtns"><a class="navbtn fill" href="r3/">Previous window</a><a class="navbtn line" href="patterns/">Patterns</a></div>
     <button class="theme" id="themeBtn" type="button">Theme: system</button>
   </div>
   <div class="prog" id="prog"></div>
@@ -300,16 +301,16 @@ footer{padding-top:60px;color:var(--muted);font-size:.8rem;display:grid;gap:10px
     <h1 id="h1"></h1>
     <p class="lede" id="lead"></p>
     <div class="kpis" id="kpis"></div>
-    <p class="note" style="margin-top:6px">Orders from late November are still being recorded, so recent sales may rise.</p>
+    <p class="note" style="margin-top:6px" id="notFinal"></p><p class="note" id="cmpLine"></p>
     <div class="skim"><span>3-minute read:</span><a href="#truths">Findings</a><a href="#todo">What to do</a><span>then dig into any ad below</span></div>
-    <div class="skim r3cta"><a href="older/">View this data in the older view →</a><a href="patterns/">Patterns and how sure we are →</a><a href="previous/">Previous analysis, 1 Oct – 18 Nov →</a></div>
+    <div class="skim r3cta"><a href="r3/">See the previous window (19 Nov – 3 Dec) →</a><a href="patterns/">Patterns and how sure we are →</a></div>
   </div>
   <div class="duelwrap"><div class="duel" id="duel"></div><p class="duelcap">Click either ad to open it in the explorer.</p></div>
 </section>
 
 <section class="sec" id="truths">
-  <div class="sechead"><span class="eyebrow">What the data says</span><h2>Findings for 19 Nov – 3 Dec 2026</h2>
-  <p class="lede">Each finding says how sure we are: <span class="lab STRONG">Strong</span> the 95% interval clears the comparison with 30+ orders · <span class="lab DIRECTIONAL">Directional</span> a clear gap on a small sample · <span class="lab EXPLORATORY">Exploratory</span> spotted after looking at results · <span class="lab OBSERVED">Observed</span> a fact, no test needed.</p></div>
+  <div class="sechead"><span class="eyebrow">What the data says</span><h2>Findings for 4–13 Dec 2026</h2>
+  <p class="lede">Each finding says how sure we are: <span class="lab HIGH">High confidence</span> same direction in two periods and it survives dropping any one ad · <span class="lab MEDIUM">Medium confidence</span> holds, but one ad or a small sample carries it · <span class="lab OBSERVED">Observed</span> a fact, no test needed. In the ad groups further down, <span class="lab STRONG">Strong</span> / <span class="lab DIRECTIONAL">Directional</span> compare cost per customer and are exploratory.</p></div>
   <div class="truths five" id="truthlist"></div>
   <p class="note" id="notyet"></p>
 </section>
@@ -360,6 +361,7 @@ footer{padding-top:60px;color:var(--muted);font-size:.8rem;display:grid;gap:10px
 <section class="sec" id="budget">
   <div class="sechead"><span class="eyebrow">Delivery bias</span><h2>Where Meta put the budget, and where orders came from</h2>
   <p class="lede" id="budgetLede"></p></div>
+  <div class="card"><span class="eyebrow">By campaign</span><h3 class="take" id="tCamp"></h3><p class="how" id="hCamp"></p><div class="tw" id="campTable"></div><p class="note" id="campNote"></p></div>
   <div class="card"><span class="eyebrow">Where the money went vs where the orders came from</span><h3 class="take" id="tWeekly"></h3><p class="how" id="hWeekly"></p>
     <div class="legendE" id="budgetLegend"></div>
     <div class="chart" id="weekly"></div><p class="note" id="weeklyNote"></p></div>
@@ -400,7 +402,7 @@ footer{padding-top:60px;color:var(--muted);font-size:.8rem;display:grid;gap:10px
 <footer>
   <details class="more"><summary>Definitions, reconciliation and caveats</summary><div><div class="tw" id="defs"></div><p class="small" id="recon"></p>
   <p class="small">Correlation, not causation. Format and language overlap (every Hindi ad is an AI video). Some buyers came through more than one ad, so per-ad order credit is approximate. Ranges are 95% Wilson intervals for rates and a 2,000-draw bootstrap for cost per customer.</p></div></details>
-  <p>Window 19 Nov – 3 Dec 2026 (sessions by event date). Spend and video metrics from Meta Ads; sessions, quizzes, doctor consultations and orders from the KapivaHer backend. Fixed snapshot, not live.</p>
+  <p>Window 4–13 Dec 2026 (sessions by event date), compared with 19 Nov – 3 Dec 2026 on the same data date. Spend and video metrics from Meta Ads; sessions, quizzes, doctor consultations and orders from the KapivaHer backend. Fixed snapshot, not live.</p>
 </footer>
 </div>
 
